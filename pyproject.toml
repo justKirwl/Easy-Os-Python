@@ -1,0 +1,9 @@
+[project]
+name = "easyos"
+version = "0.1.0"
+description = "Easyos is a library which has a task to simplify your work with different system-type work"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "psutil>=7.2.2",
+]
