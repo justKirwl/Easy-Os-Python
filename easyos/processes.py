@@ -9,6 +9,7 @@ import inspect
 import time
 
 from typing import Callable, Any, Union
+from typing_extensions import deprecated
 
 class Process:
     """
@@ -104,6 +105,7 @@ class Process:
         return p, result_queue
     
     @staticmethod
+    @deprecated("This method is deprecated, use 'run_in_multipool' instead.")
     def run_in_pool(callback: Callable[..., Any], func_arguments: list[Any] = None, wait_for_result: bool = True, timeout_to_wait: float = 5) -> Union[Any, AsyncResult]:
         """
         Executes a given `callback` function inside a `multiprocessing.Pool`.
@@ -221,9 +223,6 @@ class Process:
             `kill()`. If `False`, processes are gracefully terminated using `terminate()`.
             Defaults to `False`.
 
-        Returns:
-            `None`
-
         Raises:
             `ValueError`: If no valid `procs` are provided.
             `Exception`: If retrieving a process by PID fails unexpectedly.
@@ -321,7 +320,7 @@ class Process:
             return False
         
     @staticmethod
-    def wait(pid: int | None = None, timeout_to_wait: float = 5):
+    def wait(pid: int | None = None, timeout_to_wait: float = 5) -> bool:
         """
         Waits for a process with the given `pid` to terminate within the specified timeout.
 
@@ -411,6 +410,29 @@ class Process:
     
     @staticmethod
     def restart_process(proc: Union[psutil.Process, int, None] = None, timeout_to_wait: float = 5, fallback: bool = False) -> Union[bool, int]:
+        """
+        Restarts a given process by terminating it and starting a new instance
+        with the same command-line arguments, environment, and working directory.
+
+        Args:
+            proc (`Union[psutil.Process, int, None]`, optional): The process to restart.
+            Can be a `psutil.Process` object or a process ID (`int`). Must not be `None`.
+            timeout_to_wait (`float`, optional): Maximum time in seconds to wait for termination
+            before attempting to kill. Must be greater than `0`. Defaults to `5`.
+            fallback (`bool`, optional): If `True`, raises exceptions when restart fails.
+            If `False`, returns `False` instead. Defaults to `False`.
+
+        Returns:
+            - If restart succeeds: returns the new process ID (`int`).
+            - If restart fails and `fallback` is `False`: returns `False`.
+            - If restart fails and `fallback` is `True`: raises an exception.
+
+        Raises:
+            `ValueError`: If no valid `proc` is provided or if `timeout_to_wait` is less than `1`.
+            `RuntimeError`: If the process cannot be found or restarted when `fallback` is `True`.
+            `Exception`: If retrieving process details (`cmdline`, `environ`, `cwd`) fails and `fallback` is `True`.
+        """
+
         if proc is None:
             raise ValueError(f"Method 'restart_process()' from class 'Process' gave error for not providing valid data for parameter 'proc'")
         
