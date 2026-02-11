@@ -16,6 +16,7 @@ class System:
     user, and environment information, as well as managing environment variables.
     """
 
+    @staticmethod
     def info(raw_data: bool = False) -> dict[str, Any]:
         """
         Retrieves system information including OS, CPU, memory, and disk usage.
@@ -48,6 +49,7 @@ class System:
 
         return SYSTEM_INFO
     
+    @staticmethod
     def user() -> dict[str, Any]:
         """
         Retrieves information about the current user.
@@ -66,6 +68,7 @@ class System:
 
         return USER_INFO
     
+    @staticmethod
     def env() -> dict[str, str]:
         """
         Retrieves all environment variables.
@@ -77,6 +80,7 @@ class System:
 
         return {environ_type: environ_value for environ_type, environ_value in os.environ.items()}
     
+    @staticmethod
     def get_env(name: str, fallback_value: str = None) -> str | None:
         """
         Retrieves the value of a specific environment variable.
@@ -92,6 +96,7 @@ class System:
         
         return os.environ.get(name, fallback_value)
     
+    @staticmethod
     def set_env(name: str, value: str) -> None:
         """
         Sets or updates an environment variable for the current user.
