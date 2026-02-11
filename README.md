@@ -52,7 +52,7 @@ pip install easyos
 Or clone manually:
 
 ```bash
-git clone https://github.com/justKirwl/easyos.git
+git clone https://github.com/justKirwl/Easy-Os-Python.git
 ```
 
 ---
