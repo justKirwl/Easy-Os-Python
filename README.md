@@ -1,6 +1,6 @@
 ---
 
-<img src="easyos.webp" width="60" align="center"> EasyOS
+<img src="easyos.webp" width="120" align="center">
 
 > **Simple. Powerful. Pythonic.**
 > High-level OS, Process, Disk, System & Network utilities built on top of Python standard libraries.
